@@ -1,0 +1,10 @@
+# .NET build output
+bin/
+obj/
+*.user
+
+# IDE (Rider / Visual Studio) — личные настройки
+.idea/**/workspace.xml
+.idea/**/usage.statistics.xml
+.idea/**/shelf/
+.vs/
