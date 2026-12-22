@@ -4,6 +4,7 @@ obj/
 *.user
 
 # IDE (Rider / Visual Studio) — личные настройки
+.idea
 .idea/**/workspace.xml
 .idea/**/usage.statistics.xml
 .idea/**/shelf/
