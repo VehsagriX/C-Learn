@@ -1,4 +1,6 @@
-﻿Console.WriteLine("Hello, World!");
+﻿using Lesson02.Models;
+
+Console.WriteLine("Hello, World!");
 
 
 

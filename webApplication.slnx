@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="lessons/Lesson03/Lesson03.csproj" />
   <Project Path="webApplication/webApplication.csproj" />
   <Project Path="lessons/lesson-02-class-struct-record/Lesson02.csproj" />
 </Solution>
