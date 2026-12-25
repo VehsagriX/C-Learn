@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="lessons/lesson03/Lesson03.csproj" />
   <Project Path="Lessons/lesson04_Methods/lesson04_Methods.csproj" />
+  <Project Path="lessons/Lesson04_Transfer/Lesson04_Transfer.csproj" />
   <Project Path="Lessons/lesson05/lesson05.csproj" />
   <Project Path="webApplication/webApplication.csproj" />
   <Project Path="lessons/lesson-02-class-struct-record/Lesson02.csproj" />
