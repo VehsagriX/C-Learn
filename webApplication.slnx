@@ -3,6 +3,8 @@
   <Project Path="Lessons/lesson04_Methods/lesson04_Methods.csproj" />
   <Project Path="lessons/Lesson04_Transfer/Lesson04_Transfer.csproj" />
   <Project Path="Lessons/lesson05/lesson05.csproj" />
+  <Project Path="lessons/Lesson05_Collections/Lesson05_Collections.csproj" />
+  <Project Path="lessons/Lesson05_Dictionary/Lesson05_Dictionary.csproj" />
   <Project Path="webApplication/webApplication.csproj" />
   <Project Path="lessons/lesson-02-class-struct-record/Lesson02.csproj" />
 </Solution>
