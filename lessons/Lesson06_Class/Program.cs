@@ -96,3 +96,66 @@ static void Check(string name, bool passed)
     Console.WriteLine($"[{status}] {name}");
 }
 
+
+
+
+Console.WriteLine();
+Console.WriteLine("=== Тесты 2 ===");
+
+Account acc10 = new Account("Acc-010");
+Console.WriteLine($"ID: {acc10.Id}, Balance: {acc10.Balance}, Счетчик: {acc10.OperationCount}");
+
+
+Console.WriteLine(acc10.Withdraw(1m));
+Console.WriteLine($"ID: {acc10.Id}, Balance: {acc10.Balance}, Счетчик: {acc10.OperationCount}");
+
+Account acc11 = new Account("Acc-011", 1000m);
+Console.WriteLine($"ID: {acc11.Id}, Balance: {acc11.Balance}, Счетчик: {acc11.OperationCount}");
+
+Console.WriteLine(acc11.Withdraw(100m, 10m));
+Console.WriteLine($"ID: {acc11.Id}, Balance: {acc11.Balance}, Счетчик: {acc11.OperationCount}");
+
+
+Console.WriteLine(acc11.Withdraw(880m, 20m));
+Console.WriteLine($"ID: {acc11.Id}, Balance: {acc11.Balance}, Счетчик: {acc11.OperationCount}");
+
+
+Console.WriteLine(acc11.Withdraw(100m, -5m));
+Console.WriteLine($"ID: {acc11.Id}, Balance: {acc11.Balance}, Счетчик: {acc11.OperationCount}");
+
+
+Console.WriteLine(acc11.Withdraw(100m));
+Console.WriteLine($"ID: {acc11.Id}, Balance: {acc11.Balance}, Счетчик: {acc11.OperationCount}");
+
+
+Console.WriteLine();
+Console.WriteLine("=== Тесты 3 ===");
+
+Account a = new Account("Acc-020", 1000m);
+Account b = new Account("Acc-021", 500m);
+Account c = new Account("Acc-022", 300m);
+c.Block();
+
+Console.WriteLine($"Balance a: {a.Balance}, Balance b: {b.Balance}, Balance c: {c.Balance}");
+Console.WriteLine();
+Console.WriteLine(a.TransferTo(b, 300m));
+Console.WriteLine($"Balance a: {a.Balance}, Balance b: {b.Balance}, Balance c: {c.Balance}");
+Console.WriteLine();
+Console.WriteLine(a.TransferTo(a, 100m));
+Console.WriteLine($"Balance a: {a.Balance}, Balance b: {b.Balance}, Balance c: {c.Balance}");
+Console.WriteLine();
+Console.WriteLine(a.TransferTo(b, 5000m));
+Console.WriteLine($"Balance a: {a.Balance}, Balance b: {b.Balance}, Balance c: {c.Balance}");
+Console.WriteLine();
+Console.WriteLine(a.TransferTo(c, 100m));
+Console.WriteLine($"Balance a: {a.Balance}, Balance b: {b.Balance}, Balance c: {c.Balance}");
+Console.WriteLine();
+Console.WriteLine(b.TransferTo(a, 0m));
+Console.WriteLine($"Balance a: {a.Balance}, Balance b: {b.Balance}, Balance c: {c.Balance}");
+Console.WriteLine();
+Console.WriteLine(c.TransferTo(a, 100m));
+Console.WriteLine($"Balance a: {a.Balance}, Balance b: {b.Balance}, Balance c: {c.Balance}");
+Console.WriteLine();
+
+Console.WriteLine($"Сумма всех балансов {a.Balance + b.Balance + c.Balance}");
+Console.WriteLine($"Счетчик a: {a.OperationCount}, b: {b.OperationCount}, c: {c.OperationCount}");
