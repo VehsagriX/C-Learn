@@ -63,10 +63,36 @@ Check("  баланс 1000", t5.Balance == 1000m);
 // Порядок проверок: заблокирован + отрицательная сумма -> причина «заблокирован»
 Check("Blocked + сумма -5 -> «заблокирован»", t5.Withdraw(-5m) == "Счет заблокирован");
 
+//acc1.Balance = -1000m;
+
+
+Account acc3 = new Account("Acc-003", 1000m);
+
+
+acc3.Deposit(500m);
+Check("Новый счёт + 1 пополнение -> счётчик 1", acc3.OperationCount == 1);
+
+acc3.Withdraw(2000m); 
+Check("Счет не поменялся, счетчик -> 1 ", acc3.OperationCount == 1);
+
+
+acc3.Block();
+acc3.Deposit(100m);
+Check("Счет не поменялся, счетчик -> 1 ", acc3.OperationCount == 1);
+
+acc3.Unblock();
+acc3.Withdraw(300m);
+Check("Новый счёт + 1 пополнение -> счётчик 2", acc3.OperationCount == 2);
+
+
+Console.WriteLine($"Итог: балансе {acc3.Balance}, OperationCount = {acc3.OperationCount}");
+
 // Простейший помощник для тестов: печатает PASS или FAIL
 static void Check(string name, bool passed)
 {
+    
     string status = passed ? "PASS" : "FAIL";
+    
     Console.WriteLine($"[{status}] {name}");
 }
 

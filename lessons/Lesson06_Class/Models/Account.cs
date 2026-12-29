@@ -2,9 +2,11 @@
 
 public class Account
 {
-    public string Id;
-    public decimal Balance;
-    public bool IsBlocked;
+    public string Id { get; }
+    public decimal Balance { get; private set; }
+    public bool IsBlocked { get; private set; }
+    
+    public int OperationCount { get; private set; }
 
     public Account(string id, decimal balance)
     {
@@ -17,7 +19,7 @@ public class Account
     {
         return $"{Id} : {Balance} (заблокирован: {IsBlocked})";
     }
-    
+
     public string ValidateWithdraw(decimal amount)
     {
         if (IsBlocked)
@@ -43,6 +45,7 @@ public class Account
 
         return "OK";
     }
+
     public string ValidateDeposit(decimal amount)
     {
         if (IsBlocked)
@@ -59,10 +62,9 @@ public class Account
         {
             return "Превышен лимит одной операции";
         }
-        
+
         return "OK";
     }
-
 
 
     public string Deposit(decimal amount)
@@ -73,6 +75,7 @@ public class Account
             return validTrans;
         }
 
+        OperationCount += 1;
         Balance += amount;
         return validTrans;
     }
@@ -85,6 +88,7 @@ public class Account
             return validTrans;
         }
 
+        OperationCount += 1;
         Balance -= amount;
         return validTrans;
     }
@@ -93,4 +97,11 @@ public class Account
     {
         IsBlocked = true;
     }
+
+    public void Unblock()
+    {
+        IsBlocked = false;
+    }
+    
+    
 }
